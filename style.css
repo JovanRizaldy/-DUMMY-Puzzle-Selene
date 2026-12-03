@@ -1886,7 +1886,7 @@ body.focus-mode .game-container::after {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
 }
 
 .token-balance {
@@ -1898,21 +1898,22 @@ body.focus-mode .game-container::after {
 
 .open-gacha-btn {
     flex-shrink: 0;
-    padding: 7px 12px;
+    padding: 4px 7px;
 
-    border: 1px solid rgba(255, 182, 220, 0.4);
-    border-radius: 10px;
+    border: none;
+    border-radius: 7px;
 
     background: linear-gradient(135deg, #a855a0, #713b91);
     color: white;
 
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
 
     cursor: pointer;
     transition: transform 0.2s ease;
 }
 
 .open-gacha-btn:active {
-    transform: scale(0.94);
+    transform: scale(0.92);
 }
