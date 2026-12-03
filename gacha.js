@@ -247,27 +247,8 @@ function spinRoulette() {
         rewardRarity.textContent = winningReward.rarity;
 
         // Apply rarity-specific styling
-        rewardRarity.className = "";
-
-        switch (winningReward.rarity) {
-
-            case "Common":
-                rewardRarity.classList.add("rarity-common");
-                break;
-
-            case "Rare":
-                rewardRarity.classList.add("rarity-rare");
-                break;
-
-            case "Epic":
-                rewardRarity.classList.add("rarity-epic");
-                break;
-
-            case "Legend":
-                rewardRarity.classList.add("rarity-legend");
-                break;
-
-        }
+        rewardRarity.className =
+            `rarity-${winningReward.rarity.toLowerCase()}`;
 
         rewardPopup.classList.remove("hidden");
 
