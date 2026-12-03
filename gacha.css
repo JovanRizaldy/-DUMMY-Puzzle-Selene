@@ -396,3 +396,25 @@ body {
         transform: translateY(-8px);
     }
 }
+
+/* Rarity-specific popup colors */
+
+.reward-popup-content p.rarity-common {
+    background: #A94E91;
+}
+
+.reward-popup-content p.rarity-rare {
+    background: #593C79;
+}
+
+.reward-popup-content p.rarity-epic {
+    background: #D47BB0;
+    color: #24132f;
+}
+
+.reward-popup-content p.rarity-legend {
+    background: linear-gradient(135deg, #F5D778, #C58B32);
+    color: #38230b;
+
+    box-shadow: 0 0 18px rgba(229, 184, 92, 0.45);
+}
