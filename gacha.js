@@ -93,9 +93,9 @@ localStorage.setItem("DummyGachaTokens", "999");
 const rouletteWheel = document.getElementById("roulette-wheel");
 
 const rarityColors = {
-    Common: "#A94E91",
-    Rare: "#593C79",
-    Epic: "#D47BB0",
+    Common: "#4CAF50",
+    Rare: "#2196F3",
+    Epic: "#8E24AA",
     Legend: "#E5B85C"
 };
 

@@ -128,22 +128,14 @@ body {
     height: 100%;
 
     border-radius: 50%;
-    border: 7px solid #d99acb;
+    border: 7px solid #E5B85C;
 
-    background: conic-gradient(
-        #a94e91 0deg 30deg,
-        #593c79 30deg 60deg,
-        #d47bb0 60deg 90deg,
-        #68468e 90deg 120deg,
-        #a94e91 120deg 150deg,
-        #593c79 150deg 180deg,
-        #d47bb0 180deg 210deg,
-        #68468e 210deg 240deg,
-        #a94e91 240deg 270deg,
-        #593c79 270deg 300deg,
-        #d47bb0 300deg 330deg,
-        #68468e 330deg 360deg
-    );
+background: conic-gradient(
+    #4CAF50 0deg 158.4deg,
+    #2196F3 158.4deg 262.8deg,
+    #8E24AA 262.8deg 331.2deg,
+    #E5B85C 331.2deg 360deg
+);
 
     box-shadow:
         0 0 20px rgba(221, 130, 202, 0.3),
