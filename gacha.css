@@ -399,22 +399,53 @@ body {
 
 /* Rarity-specific popup colors */
 
-.reward-popup-content p.rarity-common {
+
+/* ============================= */
+/* RARITY-SPECIFIC POPUP EFFECTS */
+/* ============================= */
+
+#reward-rarity {
+    transition: all 0.3s ease;
+}
+
+#reward-rarity.rarity-common {
     background: #A94E91;
+    color: white;
 }
 
-.reward-popup-content p.rarity-rare {
+#reward-rarity.rarity-rare {
     background: #593C79;
+    color: white;
+    box-shadow: 0 0 12px rgba(89, 60, 121, 0.6);
 }
 
-.reward-popup-content p.rarity-epic {
-    background: #D47BB0;
-    color: #24132f;
+#reward-rarity.rarity-epic {
+    background: linear-gradient(135deg, #D47BB0, #A855A0);
+    color: white;
+    box-shadow: 0 0 16px rgba(212, 123, 176, 0.65);
 }
 
-.reward-popup-content p.rarity-legend {
-    background: linear-gradient(135deg, #F5D778, #C58B32);
+#reward-rarity.rarity-legend {
+    background: linear-gradient(135deg, #FFE9A3, #E5B85C, #C58B32);
     color: #38230b;
 
-    box-shadow: 0 0 18px rgba(229, 184, 92, 0.45);
+    box-shadow:
+        0 0 12px rgba(255, 215, 120, 0.8),
+        0 0 28px rgba(229, 184, 92, 0.55);
+
+    animation: legendGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes legendGlow {
+    from {
+        box-shadow:
+            0 0 10px rgba(255, 215, 120, 0.6),
+            0 0 20px rgba(229, 184, 92, 0.3);
+    }
+
+    to {
+        box-shadow:
+            0 0 18px rgba(255, 215, 120, 1),
+            0 0 35px rgba(229, 184, 92, 0.75);
+    }
 }
