@@ -79,6 +79,12 @@ const rewards = [
     }
 ];
 
+/* ============================= */
+/* DUMMY TEST TOKENS */
+/* ============================= */
+
+localStorage.setItem("DummyGachaTokens", "999");
+
 
 /* ============================= */
 /* GENERATE ROULETTE WHEEL */
@@ -143,6 +149,102 @@ function generateRouletteWheel() {
     `;
 }
 
-
 // Generate wheel on page load
 generateRouletteWheel();
+
+
+/* ============================= */
+/* LOVE ROULETTE - SPIN SYSTEM */
+/* ============================= */
+
+const spinButton = document.getElementById("spin-button");
+
+let currentRotation = 0;
+let isSpinning = false;
+
+// Select a reward based on its probability
+function selectRandomReward() {
+
+    const randomNumber = Math.random() * 100;
+
+    let accumulatedProbability = 0;
+
+    for (const reward of rewards) {
+
+        accumulatedProbability += reward.probability;
+
+        if (randomNumber < accumulatedProbability) {
+            return reward;
+        }
+
+    }
+
+    return rewards[rewards.length - 1];
+}
+
+
+// Spin the roulette wheel
+function spinRoulette() {
+
+    if (isSpinning) return;
+
+    isSpinning = true;
+    spinButton.disabled = true;
+
+    // Select the winning reward
+    const winningReward = selectRandomReward();
+
+    // Find its position on the wheel
+    let currentAngle = 0;
+
+    for (const reward of rewards) {
+
+        const sectionAngle = reward.probability * 3.6;
+
+        if (reward === winningReward) {
+
+            const middleAngle = currentAngle + sectionAngle / 2;
+
+            // Calculate the rotation needed to point at this reward
+            const adjustment =
+                (360 - middleAngle - (currentRotation % 360) + 360) % 360;
+
+            // Add five complete rotations
+            currentRotation += (5 * 360) + adjustment;
+
+            break;
+        }
+
+        currentAngle += sectionAngle;
+
+    }
+
+    // Animate the wheel
+    rouletteWheel.style.transition =
+        "transform 5s cubic-bezier(0.15, 0.85, 0.15, 1)";
+
+    rouletteWheel.style.transform =
+        `rotate(${currentRotation}deg)`;
+
+    // Wait until the wheel stops
+    rouletteWheel.addEventListener("transitionend", function handleSpinEnd(event) {
+
+        if (event.propertyName !== "transform") return;
+
+        rouletteWheel.removeEventListener("transitionend", handleSpinEnd);
+
+        isSpinning = false;
+        spinButton.disabled = false;
+
+        // Temporary reward announcement
+        alert(
+            `🎉 Selene mendapatkan:\n\n${winningReward.emoji} ${winningReward.name}\nRarity: ${winningReward.rarity}`
+        );
+
+    });
+
+}
+
+
+// Spin button interaction
+spinButton.addEventListener("click", spinRoulette);
