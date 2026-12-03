@@ -1,1 +1,232 @@
 
+/* ============================= */
+/* LOVE ROULETTE - BASE DESIGN */
+/* ============================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #493052 0%,
+            #21172F 45%,
+            #17111F 100%
+        );
+
+    color-scheme: dark;
+}
+
+.gacha-container {
+    width: 100%;
+    max-width: 500px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.gacha-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.back-button {
+    display: block;
+    margin-bottom: 25px;
+
+    padding: 8px 13px;
+
+    border: 1px solid #60476b;
+    border-radius: 10px;
+
+    background: #30213D;
+    color: #e8c8ed;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.gacha-header h1 {
+    font-size: 28px;
+    color: #ffc9ed;
+    margin-bottom: 8px;
+
+    text-shadow: 0 0 15px rgba(255, 150, 220, 0.3);
+}
+
+.gacha-header p {
+    color: #cbb8d7;
+    font-size: 13px;
+}
+
+/* ============================= */
+/* TOKEN BALANCE */
+/* ============================= */
+
+.gacha-token-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 17px;
+    margin-bottom: 35px;
+
+    background: #292238;
+    border: 1px solid #49334f;
+    border-radius: 14px;
+
+    color: #e7d4ee;
+    font-size: 14px;
+}
+
+.gacha-token-card strong {
+    color: #ffb8e3;
+    font-size: 20px;
+}
+
+/* ============================= */
+/* ROULETTE WHEEL */
+/* ============================= */
+
+.roulette-section {
+    position: relative;
+
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+
+    margin: 0 auto 30px;
+}
+
+.roulette-pointer {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+
+    transform: translateX(-50%);
+    z-index: 5;
+
+    color: #ffd1ed;
+    font-size: 35px;
+
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.5));
+}
+
+.roulette-wheel {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    border: 7px solid #d99acb;
+
+    background: conic-gradient(
+        #a94e91 0deg 30deg,
+        #593c79 30deg 60deg,
+        #d47bb0 60deg 90deg,
+        #68468e 90deg 120deg,
+        #a94e91 120deg 150deg,
+        #593c79 150deg 180deg,
+        #d47bb0 180deg 210deg,
+        #68468e 210deg 240deg,
+        #a94e91 240deg 270deg,
+        #593c79 270deg 300deg,
+        #d47bb0 300deg 330deg,
+        #68468e 330deg 360deg
+    );
+
+    box-shadow:
+        0 0 20px rgba(221, 130, 202, 0.3),
+        inset 0 0 15px rgba(0,0,0,0.3);
+
+    position: relative;
+}
+
+/* ============================= */
+/* SPIN BUTTON */
+/* ============================= */
+
+.spin-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.spin-button {
+    width: 180px;
+    padding: 15px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #ed8dc8,
+        #a855a0
+    );
+
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+
+    box-shadow: 0 5px 20px rgba(220, 100, 190, 0.3);
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.spin-button:active {
+    transform: scale(0.94);
+}
+
+.spin-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.spin-section p {
+    margin-top: 10px;
+    color: #bca9ca;
+    font-size: 12px;
+}
+
+/* ============================= */
+/* REWARD COLLECTION */
+/* ============================= */
+
+.reward-section {
+    padding: 18px;
+
+    background: #292238;
+    border: 1px solid #49334f;
+    border-radius: 16px;
+}
+
+.reward-section h2 {
+    color: #ffc9ed;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.reward-collection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-rewards {
+    text-align: center;
+    color: #bca9ca;
+    font-size: 13px;
+    padding: 15px 0;
+}
+
