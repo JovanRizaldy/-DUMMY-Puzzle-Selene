@@ -397,8 +397,6 @@ body {
     }
 }
 
-/* Rarity-specific popup colors */
-
 
 /* ============================= */
 /* RARITY-SPECIFIC POPUP EFFECTS */
@@ -408,23 +406,28 @@ body {
     transition: all 0.3s ease;
 }
 
+/* COMMON - GREEN */
 #reward-rarity.rarity-common {
-    background: #A94E91;
-    color: white;
+    background: linear-gradient(135deg, #4CAF50, #237A3B);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.4);
 }
 
+/* RARE - BLUE */
 #reward-rarity.rarity-rare {
-    background: #593C79;
-    color: white;
-    box-shadow: 0 0 12px rgba(89, 60, 121, 0.6);
+    background: linear-gradient(135deg, #42A5F5, #1565C0);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(66, 165, 245, 0.5);
 }
 
+/* EPIC - PURPLE */
 #reward-rarity.rarity-epic {
-    background: linear-gradient(135deg, #D47BB0, #A855A0);
-    color: white;
-    box-shadow: 0 0 16px rgba(212, 123, 176, 0.65);
+    background: linear-gradient(135deg, #AB47BC, #6A1B9A);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(171, 71, 188, 0.6);
 }
 
+/* LEGEND - GOLD */
 #reward-rarity.rarity-legend {
     background: linear-gradient(135deg, #FFE9A3, #E5B85C, #C58B32);
     color: #38230b;
@@ -436,6 +439,7 @@ body {
     animation: legendGlow 1.5s ease-in-out infinite alternate;
 }
 
+/* LEGEND GLOW ANIMATION */
 @keyframes legendGlow {
     from {
         box-shadow:
