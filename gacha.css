@@ -256,3 +256,143 @@ body {
     pointer-events: none;
     z-index: 2;
 }
+
+
+/* ============================= */
+/* REWARD RESULT POPUP */
+/* ============================= */
+
+.reward-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(12, 7, 22, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.reward-popup.hidden {
+    display: none;
+}
+
+.reward-popup-content {
+    width: 100%;
+    max-width: 340px;
+
+    padding: 30px 24px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #30203f,
+        #1d142b
+    );
+
+    border: 1px solid rgba(212, 123, 176, 0.5);
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 30px rgba(212, 123, 176, 0.2),
+        0 15px 40px rgba(0, 0, 0, 0.4);
+
+    animation: rewardPopupAppear 0.45s ease;
+}
+
+.reward-popup-title {
+    margin-bottom: 20px;
+
+    color: #f5b8df;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.reward-emoji {
+    margin: 10px 0;
+
+    font-size: 70px;
+
+    animation: rewardEmojiBounce 1s ease infinite;
+}
+
+.reward-popup-content h2 {
+    margin: 12px 0 8px;
+
+    color: #ffffff;
+    font-size: 23px;
+}
+
+.reward-popup-content p {
+    display: inline-block;
+
+    margin: 0 0 24px;
+    padding: 6px 16px;
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+
+    background: #593c79;
+    border-radius: 20px;
+}
+
+#reward-close-button {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        135deg,
+        #d47bb0,
+        #8b4c9e
+    );
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#reward-close-button:active {
+    transform: scale(0.95);
+}
+
+
+/* Popup animations */
+
+@keyframes rewardPopupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes rewardEmojiBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}

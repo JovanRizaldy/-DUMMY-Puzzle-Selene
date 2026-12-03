@@ -236,10 +236,17 @@ function spinRoulette() {
         isSpinning = false;
         spinButton.disabled = false;
 
-        // Temporary reward announcement
-        alert(
-            `🎉 Selene mendapatkan:\n\n${winningReward.emoji} ${winningReward.name}\nRarity: ${winningReward.rarity}`
-        );
+        // Display reward popup
+        const rewardPopup = document.getElementById("reward-popup");
+        const rewardEmoji = document.getElementById("reward-emoji");
+        const rewardName = document.getElementById("reward-name");
+        const rewardRarity = document.getElementById("reward-rarity");
+
+        rewardEmoji.textContent = winningReward.emoji;
+        rewardName.textContent = winningReward.name;
+        rewardRarity.textContent = winningReward.rarity;
+
+        rewardPopup.classList.remove("hidden");
 
     });
 
@@ -248,3 +255,14 @@ function spinRoulette() {
 
 // Spin button interaction
 spinButton.addEventListener("click", spinRoulette);
+
+/* ============================= */
+/* CLOSE REWARD POPUP */
+/* ============================= */
+
+const rewardCloseButton = document.getElementById("reward-close-button");
+const rewardPopup = document.getElementById("reward-popup");
+
+rewardCloseButton.addEventListener("click", () => {
+    rewardPopup.classList.add("hidden");
+});
