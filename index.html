@@ -28,7 +28,7 @@
 
         <header class="game-header">
             <h1>[DUMMY] Puzzle-nya Selene</h1>
-            <p>Versi 2.5.001</p>
+            <p>Versi 2.5.002</p>
         </header>
 
         <section class="game-board-section">
@@ -52,8 +52,19 @@
                     </div>
 
                     <div class="token-owned">
-                        <span>🎟️ Token kamu sekarang: </span>
-                        <strong id="gacha-tokens">0</strong>
+                        <div class="token-balance">
+                            <span>🎟️ Token kamu sekarang: </span>
+                            <strong id="gacha-tokens">0</strong>
+                        </div>
+
+                        <button
+                            id="open-gacha-btn"
+                            class="open-gacha-btn"
+                            type="button"
+                            onclick="window.location.href='./gacha.html'"
+                        >
+                            🎡 Gacha
+                        </button>
                     </div>
 
                 </div>
@@ -105,18 +116,6 @@
                     <button id="preview-btn">Capek, langsung kelarin ajalah :(</button>
                 </div>
             </div>
-        </section>
-
-        <!-- Love Roulette Navigation -->
-        <section class="gacha-navigation">
-            <button
-                id="open-gacha-btn"
-                class="open-gacha-btn"
-                type="button"
-                onclick="window.location.href='./gacha.html'"
-            >
-                🎡 Open Love Roulette 💗
-            </button>
         </section>
         
         <footer>
