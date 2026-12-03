@@ -1875,3 +1875,50 @@ body.focus-mode .game-container::after {
         animation: none !important;
     }
 }
+
+/* ============================= */
+/* LOVE ROULETTE NAVIGATION */
+/* ============================= */
+
+.gacha-navigation {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.open-gacha-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 15px 20px;
+
+    border: 1px solid rgba(255, 182, 220, 0.4);
+    border-radius: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #a855a0,
+        #713b91
+    );
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(168, 85, 160, 0.3);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.open-gacha-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(168, 85, 160, 0.45);
+}
+
+.open-gacha-btn:active {
+    transform: scale(0.96);
+}
