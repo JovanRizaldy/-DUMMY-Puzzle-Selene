@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🎡 Love Roulette</title>
+
+    <!-- PWA Theme -->
+    <meta name="theme-color" content="#17111F">
+    <meta name="color-scheme" content="dark">
+
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Love Roulette">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./gacha.css">
+</head>
+
+<body>
+
+    <main class="gacha-container">
+
+        <!-- Navigation -->
+        <header class="gacha-header">
+
+            <button
+                class="back-button"
+                type="button"
+                onclick="window.location.href='./index.html'">
+                ← Back to Puzzle
+            </button>
+
+            <h1>🎡 Love Roulette</h1>
+            <p>A little surprise for you, honey 💗</p>
+
+        </header>
+
+        <!-- Token Balance -->
+        <section class="gacha-token-card">
+
+            <span>🎟️ Your Gacha Tokens</span>
+
+            <strong id="gacha-token-balance">0</strong>
+
+        </section>
+
+        <!-- Roulette Wheel -->
+        <section class="roulette-section">
+
+            <div class="roulette-pointer">▼</div>
+
+            <div id="roulette-wheel" class="roulette-wheel">
+
+                <!-- Roulette sections will be generated with JavaScript -->
+
+            </div>
+
+        </section>
+
+        <!-- Spin Button -->
+        <section class="spin-section">
+
+            <button
+                id="spin-button"
+                class="spin-button"
+                type="button">
+                SPIN 💗
+            </button>
+
+            <p>1 Token per Spin</p>
+
+        </section>
+
+        <!-- Reward Collection -->
+        <section class="reward-section">
+
+            <h2>🎁 Your Rewards</h2>
+
+            <div id="reward-collection" class="reward-collection">
+
+                <p class="empty-rewards">
+                    Belum ada hadiah nih, honey! 💕
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="./gacha.js"></script>
+
+</body>
+</html>
