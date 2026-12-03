@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+
+    <!-- App Icons -->
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+    <!-- Theme -->
+    <meta name="theme-color" content="#17111F">
+    <meta name="color-scheme" content="dark">
+
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Puzzle Selene">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <h1>Puzzle-nya Selene</h1>
+            <p>Versi 2.4.063</p>
+        </header>
+
+        <section class="game-board-section">
+
+            <div id="focus-game-area" class="focus-game-area">
+
+                <button id="exit-focus-btn" class="exit-focus-btn" type="button">
+                    ← Back
+                </button>
+
+                <!-- Gacha Token Progress Card -->
+                <div class="progress-card">
+
+                    <div class="progress-header">
+                        <span>🎟️ Progress Token Gacha</span>
+                        <strong id="progress-count">0 / 100</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+
+                    <div class="token-owned">
+                        <span>🎟️ Token kamu sekarang: </span>
+                        <strong id="gacha-tokens">0</strong>
+                    </div>
+
+                </div>
+                                
+                <!-- Puzzle Status Card -->
+                <div class="puzzle-status-card">
+
+                    <div class="progress-stat">
+                        <span>👆 Total Gerakan</span>
+                        <strong id="moves">0</strong>
+                    </div>
+
+                    <div class="progress-stat">
+                        <span>⏱️ Waktu</span>
+                        <strong id="timer">00:00</strong>
+                    </div>
+
+                </div>
+
+                <div id="puzzle-board" class="puzzle-board">
+
+                    <!-- Puzzle tiles will appear here -->
+
+                    <!-- Puzzle Start Cover -->
+                    <div id="puzzle-cover" class="puzzle-cover">
+
+                        <div class="cover-content">
+                            <div class="cover-heart">💗</div>
+
+                            <h2>Udah siap, honey?</h2>
+
+                            <p>
+                                Gaboleh ngintip! 👀
+                                <br>
+                                Let's see seberapa cepet kamu bisa kelarin puzzle-nya!
+                            </p>
+
+                            <button id="start-puzzle-btn">
+                                Mulaiiiii 💕
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="game-controls">
+                    <button id="shuffle-btn">Acak</button>
+                    <button id="preview-btn">Capek, langsung kelarin ajalah :(</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>dibuat karena aku kangen banget sehari ldr-an 14km karlos - UM :)</p>
+        </footer>
+
+    </main>
+
+    <!-- Victory Popup -->
+    <div id="victory-modal" class="victory-modal" hidden>
+        <div class="victory-content">
+
+            <div class="victory-decoration">🎉 💗 🎉</div>
+
+            <h2>Omedettoooo!!!!</h2>
+
+            <img
+                id="completed-puzzle-image"
+                class="completed-puzzle-image"
+                src=""
+                alt="Completed puzzle"
+            />
+
+            <p class="victory-subtitle">
+                Ternyata princess-nya Om Yon pinter bangettt ehek ❤️
+            </p>
+
+            <div class="victory-divider"></div>
+
+            <p class="rating-title">Skor Kamu:</p>
+
+            <div id="victory-stars" class="victory-stars">
+                ⭐⭐⭐
+            </div>
+
+            <p id="victory-rating-text" class="rating-description">
+                Bintang 3 dari 3!
+            </p>
+
+            <div class="victory-stats">
+
+                <div class="victory-stat">
+                    <span>Gerakan</span>
+                    <strong id="victory-moves">0</strong>
+                </div>
+
+                <div class="victory-stat">
+                    <span>Waktu</span>
+                    <strong id="victory-time">00:00</strong>
+                </div>
+
+            </div>
+
+            <p class="victory-message">
+                Keren bangettttt honey bisa kelarin puzzle ini!
+                🔥
+            </p>
+
+            <button id="play-again-btn" class="play-again-btn">
+                Main Lagi yukkk ❤️
+            </button>
+
+        </div>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

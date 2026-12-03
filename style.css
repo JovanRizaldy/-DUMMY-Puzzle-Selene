@@ -1,0 +1,1877 @@
+:root {
+    color-scheme: dark;
+}
+
+html,
+body {
+    background-color: #17111F;
+}
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe1ec);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #88566b;
+}
+
+/* Main container */
+.game-container {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    background: #fffafd;
+    border-radius: 28px;
+    padding: 12px 16px;
+    box-shadow: 0 10px 35px rgba(220, 130, 165, 0.18);
+    text-align: center;
+}
+
+/* Header */
+.game-header {
+    margin-bottom: 25px;
+    
+}
+
+.heart-icon {
+    font-size: 42px;
+    color: #f28eae;
+    margin-bottom: 5px;
+}
+
+.game-header h1 {
+    font-size: 30px;
+    color: #e879a0;
+    margin-bottom: 8px;
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.75),
+        0 0 10px rgba(15, 10, 25, 0.65),
+        0 0 18px rgba(15, 10, 25, 0.35);
+}
+
+.game-header p {
+    font-size: 14px;
+    color: #b68b9e;
+}
+
+/* Game information */
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-card {
+    background: #fff0f5;
+    padding: 10px 25px;
+    border-radius: 15px;
+    min-width: 110px;
+}
+
+.info-card span {
+    display: block;
+    font-size: 12px;
+    color: #bb8b9e;
+    margin-bottom: 5px;
+}
+
+.info-card strong {
+    font-size: 20px;
+    color: #e879a0;
+}
+
+/* Puzzle board */
+.puzzle-board {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 12px;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0;
+    background: #ffeaf1;
+    padding: 0;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+
+
+.puzzle-tile {
+    border: none;
+    border-radius: 0;
+    background-color: #f9c5d6;
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    color: transparent;
+    font-size: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    /* Natural sliding animation */
+    transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+
+    will-change: transform;
+}
+
+.puzzle-tile:active {
+    opacity: 0.85;
+}
+
+.puzzle-tile.empty {
+    background: #ffeaf1;
+    cursor: default;
+    transition: none;
+}
+
+/* Buttons */
+.game-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.game-controls button {
+    flex: 1;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 15px;
+    background: #f28eae;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.game-controls button:hover {
+    background: #e879a0;
+}
+
+.game-controls button:active {
+    transform: scale(0.97);
+}
+
+/* Footer */
+footer {
+    margin-top: 10px;
+    padding: 8px 5px;
+    font-size: 12px;
+    color: #c99bad;
+    line-height: 1.4;
+}
+
+/* Mobile adjustments */
+@media (max-width: 380px) {
+    .game-container {
+        padding: 20px 15px;
+    }
+
+    .game-header h1 {
+        font-size: 26px;
+    }
+
+    .puzzle-tile {
+        font-size: 23px;
+    }
+}
+
+/* Victory Popup Overlay */
+.victory-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px;
+    overflow-y: auto;
+
+    background: rgba(100, 55, 75, 0.45);
+    backdrop-filter: blur(6px);
+
+    animation: fadeIn 0.3s ease;
+}
+
+/* Keep hidden popup completely invisible */
+.victory-modal[hidden] {
+    display: none;
+}
+
+/* Popup Card */
+.victory-content {
+    background: white;
+    width: 100%;
+    max-width: 340px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 18px 20px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(220, 130, 165, 0.25);
+    animation: popupAppear 0.4s ease;
+}
+
+/* Celebration decoration */
+.victory-decoration {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Popup heading */
+.victory-content h2 {
+    color: #e879a0;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.victory-subtitle {
+    color: #a66b83;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.victory-divider {
+    height: 1px;
+    background: #f5dce6;
+    margin: 20px 0;
+}
+
+/* Star rating */
+.rating-title {
+    color: #bb8b9e;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.victory-stars {
+    font-size: 35px;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+
+    animation: starsAppear 0.6s ease;
+}
+
+.rating-description {
+    color: #e879a0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Game statistics */
+.victory-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 22px 0;
+}
+
+.victory-stat {
+    flex: 1;
+    background: #fff0f5;
+    padding: 13px 8px;
+    border-radius: 15px;
+}
+
+.victory-stat span {
+    display: block;
+    font-size: 12px;
+    color: #bb8b9e;
+    margin-bottom: 6px;
+}
+
+.victory-stat strong {
+    font-size: 20px;
+    color: #e879a0;
+}
+
+/* Personalized message */
+.victory-message {
+    color: #a66b83;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Play Again button */
+.play-again-btn {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: #f28eae;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.play-again-btn:hover {
+    background: #e879a0;
+}
+
+.play-again-btn:active {
+    transform: scale(0.97);
+}
+
+/* Popup animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes starsAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Player Rewards */
+.player-rewards {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.reward-card {
+    flex: 1;
+    background: #fff0f5;
+    padding: 12px 8px;
+    border-radius: 15px;
+}
+
+.reward-card span {
+    display: block;
+    font-size: 12px;
+    color: #bb8b9e;
+    margin-bottom: 6px;
+}
+
+.reward-card strong {
+    font-size: 21px;
+    color: #e879a0;
+}
+
+/* Puzzle Start Cover */
+.puzzle-board {
+    position: relative;
+}
+
+/* Cover overlay */
+.puzzle-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe1ec,
+        #fff0f5,
+        #ffd6e5
+    );
+
+    border-radius: 18px;
+
+    transition: opacity 0.35s ease;
+}
+
+/* Hidden cover */
+.puzzle-cover[hidden] {
+    display: none;
+}
+
+/* Cover content */
+.cover-content {
+    text-align: center;
+    max-width: 260px;
+}
+
+.cover-heart {
+    font-size: 55px;
+    margin-bottom: 12px;
+
+    animation: heartBeat 1.3s infinite;
+}
+
+.cover-content h2 {
+    color: #e879a0;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.cover-content p {
+    color: #a66b83;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Start button */
+#start-puzzle-btn {
+    width: 100%;
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: #f28eae;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(220, 130, 165, 0.25);
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+#start-puzzle-btn:hover {
+    background: #e879a0;
+}
+
+#start-puzzle-btn:active {
+    transform: scale(0.96);
+}
+
+/* Heart animation */
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.completed-puzzle-image {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 13px;
+    margin: 8px auto 12px;
+}
+
+.victory-decoration {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.victory-content h2 {
+    font-size: 22px;
+    margin: 5px 0;
+}
+
+.victory-subtitle {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.victory-divider {
+    margin: 8px auto;
+}
+
+.rating-title {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.victory-stars {
+    font-size: 25px;
+    margin: 4px 0;
+}
+
+.rating-description {
+    margin: 4px 0 8px;
+    font-size: 13px;
+}
+
+.victory-stats {
+    margin: 8px 0;
+}
+
+.victory-message {
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.play-again-btn {
+    margin-top: 8px;
+    padding: 11px 18px;
+}
+
+header {
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+header p {
+    font-size: 13px;
+    margin: 3px 0;
+}
+
+.game-info {
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.player-rewards {
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.reward-card {
+    padding: 8px 6px;
+}
+
+.reward-card span {
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.reward-card strong {
+    font-size: 18px;
+}
+
+.game-buttons {
+    gap: 8px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.game-buttons button {
+    padding: 10px 12px;
+}
+
+
+
+/* =================================
+   LOVE SLIDING PUZZLE - DARK MODE
+================================= */
+
+/* Main background */
+body {
+    background: #15121f !important;
+    color: #f8eaf2 !important;
+}
+
+/* Main game container */
+.game-container {
+    background: transparent !important;
+    color: #f8eaf2 !important;
+}
+
+/* Header */
+header h1,
+header h2 {
+    color: #ff9fc9 !important;
+}
+
+header p {
+    color: #c9b8d1 !important;
+}
+
+/* Game information */
+.game-info,
+.game-info > div {
+    color: #f8eaf2 !important;
+}
+
+.game-info span,
+.game-info p {
+    color: #c9b8d1 !important;
+}
+
+/* Rewards */
+.reward-card {
+    background: #292238 !important;
+    border: 1px solid #49334f !important;
+}
+
+.reward-card span {
+    color: #c9b8d1 !important;
+}
+
+.reward-card strong {
+    color: #ff9fc9 !important;
+}
+
+/* Puzzle board */
+.puzzle-board {
+    background: #292238 !important;
+    border-color: #49334f !important;
+}
+
+/* Puzzle tiles - preserve their photo backgrounds */
+.tile {
+    border-color: #15121f !important;
+}
+
+/* Empty puzzle space */
+.empty {
+    background: #292238 !important;
+}
+
+/* Game buttons */
+button {
+    background: #d96b9b;
+    color: #ffffff;
+    border: 1px solid #f18bb8;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: #ed83af;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Puzzle cover */
+.puzzle-cover {
+    background: linear-gradient(
+        145deg,
+        rgba(35, 25, 52, 0.98),
+        rgba(75, 38, 75, 0.98)
+    ) !important;
+}
+
+.cover-content {
+    color: #ffffff !important;
+}
+
+.cover-content h2 {
+    color: #ffacd0 !important;
+}
+
+.cover-content p {
+    color: #ead8e9 !important;
+}
+
+/* Victory popup */
+.victory-modal {
+    background: rgba(8, 5, 15, 0.82) !important;
+}
+
+.victory-content {
+    background: #251e34 !important;
+    color: #f8eaf2 !important;
+    border: 1px solid #59415f;
+}
+
+.victory-content h2 {
+    color: #ff9fc9 !important;
+}
+
+.victory-content p {
+    color: #e4d2e8 !important;
+}
+
+.victory-divider {
+    background: #59415f !important;
+}
+
+.rating-title,
+.rating-description {
+    color: #ffacd0 !important;
+}
+
+.victory-stat {
+    background: #352943 !important;
+    color: #f8eaf2 !important;
+}
+
+.victory-stat span {
+    color: #c9b8d1 !important;
+}
+
+.victory-stat strong {
+    color: #ffacd0 !important;
+}
+
+/* Footer */
+footer {
+    color: #c9b8d1 !important;
+}
+
+footer p {
+    color: #c9b8d1 !important;
+}
+
+/* Links */
+a {
+    color: #ffacd0;
+}
+
+/* Selection highlight */
+::selection {
+    background: #d96b9b;
+    color: white;
+}
+
+
+/* =================================
+   THEME TOGGLE BUTTON
+================================= */
+
+.theme-toggle {
+    display: block;
+    margin: 0 auto 15px;
+    padding: 10px 18px;
+    border: 1px solid #e8a2bd;
+    border-radius: 25px;
+    background: #fff0f5;
+    color: #a84f78;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* =================================
+   DARK MODE
+================================= */
+
+body {
+    background: #15121f !important;
+    color: #f8eaf2 !important;
+}
+
+body .game-container {
+    background: transparent !important;
+    color: #f8eaf2 !important;
+}
+
+body header h1,
+body header h2 {
+    color: #ff9fc9 !important;
+}
+
+body header p,
+body footer,
+body footer p {
+    color: #c9b8d1 !important;
+}
+
+body .game-info,
+body .game-info span,
+body .game-info p {
+    color: #f8eaf2 !important;
+}
+
+body .reward-card {
+    background: #292238 !important;
+    border: 1px solid #49334f !important;
+}
+
+body .reward-card span {
+    color: #c9b8d1 !important;
+}
+
+body .reward-card strong {
+    color: #ff9fc9 !important;
+}
+
+body .puzzle-board {
+    background: #292238 !important;
+    border-color: #49334f !important;
+}
+
+body .tile {
+    border-color: #15121f !important;
+}
+
+body .empty {
+    background: #292238 !important;
+}
+
+body .theme-toggle {
+    background: #352943;
+    color: #ffacd0;
+    border-color: #75516e;
+}
+
+body .game-buttons button {
+    background: #d96b9b;
+    color: white;
+    border-color: #f18bb8;
+}
+
+body .puzzle-cover {
+    background: linear-gradient(
+        145deg,
+        rgba(35, 25, 52, 0.98),
+        rgba(75, 38, 75, 0.98)
+    ) !important;
+}
+
+body .cover-content {
+    color: white !important;
+}
+
+body .cover-content h2 {
+    color: #ffacd0 !important;
+}
+
+body .cover-content p {
+    color: #ead8e9 !important;
+}
+
+body .victory-modal {
+    background: rgba(8, 5, 15, 0.82) !important;
+}
+
+body .victory-content {
+    background: #251e34 !important;
+    color: #f8eaf2 !important;
+    border-color: #59415f !important;
+}
+
+body .victory-content h2 {
+    color: #ff9fc9 !important;
+}
+
+body .victory-content p {
+    color: #e4d2e8 !important;
+}
+
+body .victory-divider {
+    background: #59415f !important;
+}
+
+body .victory-stat {
+    background: #352943 !important;
+    color: #f8eaf2 !important;
+}
+
+body .victory-stat span {
+    color: #c9b8d1 !important;
+}
+
+body .victory-stat strong {
+    color: #ffacd0 !important;
+}
+
+/* Fix Move Counter and Timer in Dark Mode */
+
+.game-info > div {
+    background: #292238 !important;
+    color: #f8eaf2 !important;
+    border: 1px solid #49334f !important;
+    border-radius: 15px;
+    box-shadow: none !important;
+}
+
+.game-info span,
+.game-info strong,
+.game-info p {
+    color: #f8eaf2 !important;
+}
+
+/* Highlight the counter values */
+#moves,
+#timer {
+    color: #ff9fc9 !important;
+}
+
+
+/* =================================
+   PUZZLE PROGRESS CARD
+================================= */
+
+.progress-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: #292238;
+    border: 1px solid #49334f;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 15px;
+    color: #f8eaf2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.progress-header strong {
+    color: #ff9fc9;
+    font-size: 14px;
+}
+
+/* Progress bar background */
+.progress-track {
+    width: 100%;
+    height: 11px;
+    background: #49334f;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+/* Progress bar fill */
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #d96b9b, #ffacd0);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* Move and timer containers */
+.progress-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.progress-stat {
+    background: #352943;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.progress-stat span {
+    display: block;
+    color: #c9b8d1;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.progress-stat strong {
+    display: block;
+    color: #ff9fc9;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+
+/* =================================
+   COMPACT PROGRESS STATISTICS
+================================= */
+
+.progress-stats {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.progress-stat {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent !important;
+    padding: 4px 0 !important;
+    border-radius: 0 !important;
+    flex: 1;
+}
+
+.progress-stat span {
+    display: inline !important;
+    color: #c9b8d1 !important;
+    font-size: 10px !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.progress-stat strong {
+    display: inline !important;
+    color: #ff9fc9 !important;
+    font-size: 15px !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+
+/* =================================
+   CORRECT TILE PLACEMENT EFFECT
+================================= */
+
+.puzzle-tile.correct-placement {
+    position: relative;
+    z-index: 5;
+    animation: correctPlacement 250ms ease-out;
+}
+
+@keyframes correctPlacement {
+    0% {
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(255, 159, 201, 0);
+    }
+
+    40% {
+        filter: brightness(1.5);
+        box-shadow:
+            0 0 12px 5px rgba(255, 159, 201, 0.9),
+            inset 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    100% {
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(255, 159, 201, 0);
+    }
+}
+
+/* =================================
+   PUZZLE COMPLETION CELEBRATION
+================================= */
+
+.puzzle-board.puzzle-complete {
+    animation: boardCelebration 650ms ease-in-out;
+    z-index: 2;
+}
+
+@keyframes boardCelebration {
+    0% {
+        box-shadow: 0 0 0 rgba(255, 159, 201, 0);
+    }
+
+    35% {
+        box-shadow:
+            0 0 18px 8px rgba(255, 159, 201, 0.8),
+            0 0 35px rgba(255, 105, 170, 0.5);
+    }
+
+    70% {
+        box-shadow:
+            0 0 25px 10px rgba(255, 159, 201, 0.9),
+            0 0 45px rgba(255, 105, 170, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(255, 159, 201, 0);
+    }
+}
+
+/* Make all puzzle tiles celebrate together */
+.puzzle-board.puzzle-complete .puzzle-tile:not(.empty) {
+    animation: tileCelebration 550ms ease-in-out;
+}
+
+@keyframes tileCelebration {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    40% {
+        transform: scale(1.06);
+        filter: brightness(1.5);
+    }
+
+    70% {
+        transform: scale(0.97);
+        filter: brightness(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+
+/* =================================
+   HEART EXPLOSION EFFECT
+================================= */
+
+.puzzle-board {
+    position: relative;
+}
+
+.heart-particle {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+    font-size: var(--heart-size, 22px);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    animation: heartExplosion var(--heart-duration, 1.2s) ease-out forwards;
+    animation-delay: var(--heart-delay, 0ms);
+}
+
+@keyframes heartExplosion {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.3) rotate(15deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--heart-x)),
+                calc(-50% + var(--heart-y))
+            )
+            scale(0.6)
+            rotate(var(--heart-rotation));
+    }
+}
+
+/* Pop-in animation for puzzle and progress card */
+.progress-card.pop-in {
+    animation: progressPopIn 600ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.puzzle-board.pop-in {
+    animation: puzzlePopIn 700ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    animation-delay: 100ms;
+}
+
+@keyframes progressPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.9);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(4px) scale(1.03);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes puzzlePopIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =================================
+   FOCUS MODE
+================================= */
+
+/* Dark blurred background */
+body.focus-mode::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(15, 10, 25, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Center the progress card and puzzle */
+body.focus-mode .focus-game-area {
+    position: fixed;
+    z-index: 1000;
+
+    top: 50%;
+    left: 50%;
+
+    width: min(88vw, 420px);
+    max-height: 86dvh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 11px;
+
+    overflow-y: auto;
+
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+
+    animation: focusModeEnter 700ms
+        cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+/* Progress card appearance */
+body.focus-mode .progress-card {
+    width: 100%;
+    margin: 0;
+    flex-shrink: 0;
+    box-shadow:
+        0 0 25px rgba(255, 159, 201, 0.15);
+}
+
+/* Puzzle board appearance */
+body.focus-mode .puzzle-board {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    flex-shrink: 0;
+    box-shadow:
+        0 0 35px rgba(255, 159, 201, 0.2);
+}
+
+/* Focus mode entrance animation */
+@keyframes focusModeEnter {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.78);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+    body.focus-mode .focus-game-area {
+        width: 94vw;
+        gap: 12px;
+        max-height: 94dvh;
+    }
+}
+
+#shuffle-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: grayscale(0.5);
+}
+
+
+/* Hide Back button in normal mode */
+.exit-focus-btn {
+    display: none;
+}
+
+/* Show Back button only in Focus Mode */
+body.focus-mode #focus-game-area .exit-focus-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+
+    position: relative;
+    z-index: 10001;
+
+    background: #352943;
+    color: #ffacd0;
+    border: 1px solid #69465f;
+    border-radius: 20px;
+    padding: 9px 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition: all 0.2s ease;
+}
+
+body.focus-mode #focus-game-area .exit-focus-btn:hover {
+    background: #49334f;
+    transform: translateX(-3px);
+}
+
+body.focus-mode #focus-game-area .exit-focus-btn:active {
+    transform: scale(0.95);
+}
+
+/* =================================
+   PUZZLE STATUS CARD
+================================= */
+
+.puzzle-status-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 16px 18px;
+
+    background: #30243D;
+    border: 1px solid #51375F;
+    border-radius: 18px;
+
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+.puzzle-status-card .progress-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    flex: 1;
+    text-align: center;
+}
+
+.puzzle-status-card .progress-stat span {
+    color: #D7B8E8;
+    font-size: 13px;
+}
+
+.puzzle-status-card .progress-stat strong {
+    font-size: 21px;
+    color: #FF8FB8;
+}
+
+/* =================================
+   HIDE GACHA PROGRESS IN FOCUS MODE
+================================= */
+
+body.focus-mode .progress-card {
+    display: none;
+}
+
+.token-owned {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.token-owned span {
+    color: #D7B8E8;
+    font-size: 10px;
+}
+
+.token-owned strong {
+    color: #FF8FB8;
+    font-size: 13px;
+    margin-left: 6px;
+}
+
+/* Hide move counter and timer by default */
+.puzzle-status-card {
+    display: none;
+}
+
+/* Show them only while playing in Focus Mode */
+body.focus-mode .puzzle-status-card {
+    display: flex;
+}
+
+/* Hide Shuffle and Preview buttons outside Focus Mode */
+body:not(.focus-mode) .game-controls {
+    display: none !important;
+}
+
+/* Show Shuffle and Preview buttons only in Focus Mode */
+body.focus-mode .game-controls {
+    display: flex !important;
+}
+
+/* Reduce empty space above the game on mobile */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .game-container {
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+}
+
+/* Move game closer to the top on mobile */
+@media screen and (max-width: 768px) {
+    body:not(.focus-mode) {
+        align-items: flex-start !important;
+        padding-top: 40px;
+    }
+
+    body:not(.focus-mode) .game-container {
+        margin-top: 0;
+    }
+}
+
+
+/* =================================
+   TAP / CLICK SPECIAL EFFECT
+================================= */
+
+.tap-effect {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    animation: tap-ripple 0.55s ease-out forwards;
+}
+
+.tap-effect::before {
+    content: "♥";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff69b4;
+    font-size: 18px;
+    animation: heart-pop 0.65s ease-out forwards;
+}
+
+.tap-effect::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #ff9acb;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    animation: ripple-ring 0.55s ease-out forwards;
+}
+
+@keyframes tap-ripple {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes heart-pop {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    35% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.5) translateY(-15px);
+        opacity: 0;
+    }
+}
+
+@keyframes ripple-ring {
+    0% {
+        width: 5px;
+        height: 5px;
+        opacity: 0.9;
+    }
+
+    100% {
+        width: 65px;
+        height: 65px;
+        opacity: 0;
+    }
+}
+
+/* =================================
+   SUBTLE GALAXY BACKGROUND
+   MAIN MENU ONLY
+================================= */
+
+/* Slowly moving purple and pink nebula */
+body:not(.focus-mode) {
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(145, 75, 245, 0.30),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 85% 60%,
+            rgba(245, 85, 185, 0.25),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 45% 95%,
+            rgba(85, 100, 235, 0.28),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 70% 15%,
+            rgba(80, 190, 220, 0.14),
+            transparent 42%
+        ),
+        #15121f !important;
+
+    background-size: 200% 200%;
+    animation: galaxyBackground 18s ease-in-out infinite;    position: relative;
+    isolation: isolate;
+}
+
+/* Keep the game content above the background */
+
+body:not(.focus-mode) .game-container::after {
+    content: "";
+    position: fixed;
+
+    /* Move moon away from the title */
+    top: auto;
+    bottom: 12%;
+    right: 7%;
+
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 28% 30%, rgba(255,255,255,0.45) 0%, transparent 12%),
+        radial-gradient(circle at 68% 25%, rgba(130,120,115,0.30) 0%, transparent 14%),
+        radial-gradient(circle at 42% 65%, rgba(120,110,105,0.28) 0%, transparent 17%),
+        radial-gradient(circle at 75% 65%, rgba(255,255,255,0.20) 0%, transparent 10%),
+        radial-gradient(
+            circle at 35% 30%,
+            #e9dfca 0%,
+            #d3c7b5 55%,
+            #a69a91 100%
+        );
+
+    box-shadow:
+        inset -8px -6px 13px rgba(35,28,48,0.45),
+        inset 4px 4px 9px rgba(255,255,255,0.3),
+        0 0 10px rgba(255,230,205,0.16),
+        0 0 22px rgba(210,175,255,0.10);
+
+    opacity: 0.72;
+    animation: moonGlow 6s ease-in-out infinite alternate;
+}
+
+
+/* Twinkling stars */
+body:not(.focus-mode)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 25% 75%, #ffc5e8 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 35%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 60% 15%, #d8bdff 50%, transparent 100%),
+        radial-gradient(2px 2px at 75% 55%, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 90% 30%, #ffbde5 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 85%, white 50%, transparent 100%),
+        radial-gradient(1px 1px at 15% 90%, #d2b4ff 50%, transparent 100%),
+        radial-gradient(3px 3px at 35% 15%, #f6d8ff 50%, transparent 100%),
+        radial-gradient(2px 2px at 55% 80%, #b9caff 50%, transparent 100%),
+        radial-gradient(2px 2px at 5% 55%, white 50%, transparent 100%),
+        radial-gradient(3px 3px at 95% 75%, #ffc5e8 50%, transparent 100%);
+
+    animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+
+/* Occasional shooting star */
+body:not(.focus-mode)::before {
+    content: "";
+    position: fixed;
+    top: 15%;
+    left: 75%;
+    width: 90px;
+    height: 2px;
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 210, 245, 0.8),
+        transparent
+    );
+
+    opacity: 0;
+    transform: rotate(-35deg);
+    animation: shootingStar 12s linear infinite;
+}
+
+/* =================================
+   SUBTLE GALAXY + MOON BACKGROUND
+   MAIN MENU ONLY
+================================= */
+
+/* Main menu background */
+body:not(.focus-mode) {
+    background:
+        radial-gradient(
+            ellipse at 20% 25%,
+            rgba(130, 75, 210, 0.16),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 80% 65%,
+            rgba(220, 90, 170, 0.13),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(90, 65, 180, 0.14),
+            transparent 50%
+        ),
+        #15121f !important;
+
+    background-size: 200% 200%;
+    animation: galaxyBackground 24s ease-in-out infinite alternate;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Keep game content above all background decorations */
+body:not(.focus-mode) .game-container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Twinkling stars */
+body:not(.focus-mode)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 25% 75%, rgba(255,190,230,0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 35%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 60% 15%, rgba(210,180,255,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 75% 55%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 90% 30%, rgba(255,190,230,0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 85% 85%, rgba(255,255,255,0.8) 50%, transparent 100%),
+        radial-gradient(1px 1px at 15% 90%, rgba(210,180,255,0.8) 50%, transparent 100%);
+
+    animation: starTwinkle 2.5s ease-in-out infinite alternate;
+}
+
+/* Shooting star */
+body:not(.focus-mode) .game-container::before {
+    content: "";
+    position: fixed;
+    top: 15%;
+    left: 75%;
+    width: 90px;
+    height: 2px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 210, 245, 0.8),
+        transparent
+    );
+
+    opacity: 0;
+    transform: rotate(-35deg);
+    animation: shootingStar 12s linear infinite;
+}
+
+/* =================================
+   MOON — BACKGROUND ONLY
+================================= */
+
+body:not(.focus-mode) {
+    --moon-size: 76px;
+}
+
+/* Moon is attached to the body background layer */
+body:not(.focus-mode) .game-container::after {
+    content: "";
+    position: fixed;
+    top: 8%;
+    right: 9%;
+    width: var(--moon-size);
+    height: var(--moon-size);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 28% 30%, rgba(255,255,255,0.65) 0%, transparent 12%),
+        radial-gradient(circle at 68% 25%, rgba(130,120,115,0.30) 0%, transparent 14%),
+        radial-gradient(circle at 42% 65%, rgba(120,110,105,0.28) 0%, transparent 17%),
+        radial-gradient(circle at 75% 65%, rgba(255,255,255,0.28) 0%, transparent 10%),
+        radial-gradient(circle at 30% 80%, rgba(130,120,115,0.24) 0%, transparent 12%),
+        radial-gradient(
+            circle at 35% 30%,
+            #fffef2 0%,
+            #eee4d2 45%,
+            #c9bdad 78%,
+            #8d8490 100%
+        );
+
+    box-shadow:
+        inset -9px -7px 16px rgba(35,28,48,0.4),
+        inset 5px 5px 12px rgba(255,255,255,0.45),
+        0 0 18px rgba(255,230,205,0.28),
+        0 0 38px rgba(210,175,255,0.16);
+
+    opacity: 0.9;
+    animation: moonGlow 6s ease-in-out infinite alternate;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes galaxyBackground {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 60%;
+    }
+    100% {
+        background-position: 0% 100%;
+    }
+}
+
+@keyframes starTwinkle {
+    0% {
+        opacity: 0.45;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes shootingStar {
+    0%, 55% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+
+    58% {
+        opacity: 1;
+    }
+
+    72% {
+        opacity: 0;
+        transform: translate(-260px, 210px) rotate(-35deg);
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes moonGlow {
+    from {
+        filter: brightness(0.94);
+    }
+
+    to {
+        filter: brightness(1.08);
+    }
+}
+
+/* Hide background decorations during Focus Mode */
+body.focus-mode::after,
+body.focus-mode .game-container::before,
+body.focus-mode .game-container::after {
+    display: none;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body:not(.focus-mode),
+    body:not(.focus-mode)::after,
+    body:not(.focus-mode) .game-container::before,
+    body:not(.focus-mode) .game-container::after {
+        animation: none !important;
+    }
+}

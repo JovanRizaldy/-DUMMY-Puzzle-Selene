@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Puzzle-nya Selene",
+  "short_name": "Puzzle Selene",
+  "description": "Game sederhana untuk Selene dari Jovan yang ingin menjadi seseorang yang bermakna baginya.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "minimal-ui",
+  "orientation": "portrait",
+  "background_color": "#17111F",
+  "theme_color": "#17111F",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
