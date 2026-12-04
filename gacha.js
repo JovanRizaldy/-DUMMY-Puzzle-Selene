@@ -218,7 +218,6 @@ function spinRoulette() {
         currentAngle += sectionAngle;
 
     }
-
     // Animate the wheel
     rouletteWheel.style.transition =
         "transform 5s cubic-bezier(0.15, 0.85, 0.15, 1)";
@@ -236,9 +235,6 @@ function spinRoulette() {
         isSpinning = false;
         spinButton.disabled = false;
 
-        // Save winning reward to collection
-        addRewardToCollection(winningReward);
-
         // Display reward popup
         const rewardPopup = document.getElementById("reward-popup");
         const rewardEmoji = document.getElementById("reward-emoji");
@@ -255,10 +251,12 @@ function spinRoulette() {
 
         rewardPopup.classList.remove("hidden");
 
+        // Save winning reward to collection
+        addRewardToCollection(winningReward);
+
     });
 
 }
-
 
 // Spin button interaction
 spinButton.addEventListener("click", spinRoulette);
