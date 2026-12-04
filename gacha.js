@@ -140,15 +140,16 @@ function generateRouletteWheel() {
 
         const middleAngle = currentAngle + sectionAngle / 2;
 
-        // Flip labels on the lower half of the wheel
+        // Keep labels readable on the lower half
         const flipText =
             middleAngle > 90 && middleAngle < 270;
 
+        // Position and rotate text vertically
         marker.style.transform = `
             translate(-50%, -50%)
             rotate(${middleAngle}deg)
             translateY(-105px)
-            rotate(${flipText ? 180 : 0}deg)
+            rotate(${flipText ? 270 : 90}deg)
         `;
 
 
