@@ -137,14 +137,20 @@ function generateRouletteWheel() {
 
         marker.textContent = reward.rarity.toUpperCase();
 
+
         const middleAngle = currentAngle + sectionAngle / 2;
+
+        // Keep text readable on the lower half of the wheel
+        const flipText =
+            middleAngle > 90 && middleAngle < 270;
 
         marker.style.transform = `
             translate(-50%, -50%)
             rotate(${middleAngle}deg)
             translateY(-105px)
-            rotate(${-middleAngle}deg)
+            rotate(${flipText ? 180 : 0}deg)
         `;
+
 
         rouletteWheel.appendChild(marker);
 
