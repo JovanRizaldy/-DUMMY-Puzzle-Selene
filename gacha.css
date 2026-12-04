@@ -445,3 +445,97 @@ background: conic-gradient(
             0 0 35px rgba(229, 184, 92, 0.75);
     }
 }
+
+
+/* ============================= */
+/* REWARD COLLECTION CARDS */
+/* ============================= */
+
+.reward-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+
+    transition: transform 0.2s ease;
+}
+
+.reward-item:active {
+    transform: scale(0.98);
+}
+
+.collection-reward-emoji {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 24px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+}
+
+.collection-reward-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.collection-reward-info strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.collection-reward-info span {
+    font-size: 11px;
+    color: #bca9ca;
+}
+
+.collection-reward-owned {
+    padding: 5px 9px;
+
+    color: #f5b8df;
+    font-size: 10px;
+    font-weight: bold;
+
+    background: rgba(212, 123, 176, 0.15);
+    border: 1px solid rgba(212, 123, 176, 0.3);
+    border-radius: 20px;
+}
+
+
+/* Rarity-specific collection cards */
+
+.reward-item.collection-common {
+    border-left: 3px solid #A94E91;
+}
+
+.reward-item.collection-rare {
+    border-left: 3px solid #8B6BC0;
+}
+
+.reward-item.collection-epic {
+    border-left: 3px solid #D47BB0;
+    background: rgba(212, 123, 176, 0.07);
+}
+
+.reward-item.collection-legend {
+    border-left: 3px solid #E5B85C;
+
+    background: rgba(229, 184, 92, 0.07);
+
+    box-shadow: 0 0 12px rgba(229, 184, 92, 0.08);
+}
