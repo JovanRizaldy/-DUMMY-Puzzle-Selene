@@ -355,7 +355,7 @@ function saveRewardCollection() {
     );
 }
 
-
+a
 
 function addRewardToCollection(reward) {
 
