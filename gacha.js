@@ -4,6 +4,7 @@
 /* LOVE ROULETTE - REWARD DATA */
 /* ============================= */
 
+
 const rewards = [
     {
         name: "Miruku",
@@ -12,40 +13,10 @@ const rewards = [
         emoji: "🥛"
     },
     {
-        name: "Cadbury",
-        rarity: "Common",
-        probability: 12,
-        emoji: "🍫"
-    },
-    {
-        name: "Silverqueen",
-        rarity: "Common",
-        probability: 10,
-        emoji: "🍬"
-    },
-    {
-        name: "Matcha",
-        rarity: "Common",
-        probability: 10,
-        emoji: "🍵"
-    },
-    {
         name: "Nobar Discord",
         rarity: "Rare",
         probability: 10,
         emoji: "🎮"
-    },
-    {
-        name: "Request Cover Lagu",
-        rarity: "Rare",
-        probability: 10,
-        emoji: "🎤"
-    },
-    {
-        name: "Makan Siang Date",
-        rarity: "Rare",
-        probability: 9,
-        emoji: "🍽️"
     },
     {
         name: "Tiket Jemput",
@@ -54,16 +25,10 @@ const rewards = [
         emoji: "🚗"
     },
     {
-        name: "Nongki Cantik",
-        rarity: "Epic",
-        probability: 6,
-        emoji: "☕"
-    },
-    {
-        name: "Matching Bracelets",
-        rarity: "Epic",
-        probability: 6,
-        emoji: "💍"
+        name: "Cadbury",
+        rarity: "Common",
+        probability: 12,
+        emoji: "🍫"
     },
     {
         name: "Plushie",
@@ -72,10 +37,46 @@ const rewards = [
         emoji: "🧸"
     },
     {
+        name: "Request Cover Lagu",
+        rarity: "Rare",
+        probability: 10,
+        emoji: "🎤"
+    },
+    {
+        name: "Silverqueen",
+        rarity: "Common",
+        probability: 10,
+        emoji: "🍬"
+    },
+    {
+        name: "Nongki Cantik",
+        rarity: "Epic",
+        probability: 6,
+        emoji: "☕"
+    },
+    {
         name: "Mystery Gift Box",
         rarity: "Legend",
         probability: 4,
         emoji: "🎁"
+    },
+    {
+        name: "Makan Siang Date",
+        rarity: "Rare",
+        probability: 9,
+        emoji: "🍽️"
+    },
+    {
+        name: "Matcha",
+        rarity: "Common",
+        probability: 10,
+        emoji: "🍵"
+    },
+    {
+        name: "Matching Bracelets",
+        rarity: "Epic",
+        probability: 6,
+        emoji: "💍"
     }
 ];
 
@@ -115,9 +116,15 @@ function generateRouletteWheel() {
 
         const color = rarityColors[reward.rarity];
 
-        // Generate wheel color section
+        // Generate wheel color section with separator
+        const separatorSize = 1.2;
+
         gradientSections.push(
-            `${color} ${currentAngle}deg ${nextAngle}deg`
+            `${color} ${currentAngle}deg ${nextAngle - separatorSize}deg`
+        );
+
+        gradientSections.push(
+            `#F7D9EE ${nextAngle - separatorSize}deg ${nextAngle}deg`
         );
 
         // Generate section marker
