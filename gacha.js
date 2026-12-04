@@ -140,7 +140,7 @@ function generateRouletteWheel() {
 
         const middleAngle = currentAngle + sectionAngle / 2;
 
-        // Keep text readable on the lower half of the wheel
+        // Flip labels on the lower half of the wheel
         const flipText =
             middleAngle > 90 && middleAngle < 270;
 
