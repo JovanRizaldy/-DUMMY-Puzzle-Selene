@@ -265,11 +265,16 @@ spinButton.addEventListener("click", spinRoulette);
 /* CLOSE REWARD POPUP */
 /* ============================= */
 
-const rewardCloseButton = document.getElementById("reward-close-button");
-const rewardPopup = document.getElementById("reward-popup");
+const rewardCloseButton =
+    document.getElementById("reward-close-button");
+
+const rewardPopupElement =
+    document.getElementById("reward-popup");
 
 rewardCloseButton.addEventListener("click", () => {
-    rewardPopup.classList.add("hidden");
+
+    rewardPopupElement.classList.add("hidden");
+
 });
 
 
