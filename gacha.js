@@ -87,7 +87,7 @@ const rewards = [
 // Load dummy gacha token balance
 let gachaTokens = Math.max(
     0,
-    Number(localStorage.getItem("DummyGachaTokens")) || 0
+    Number(localStorage.getItem("seleneGachaTokens")) || 0
 );
 
 // Token balance display
@@ -206,7 +206,7 @@ function deductSpinCost() {
     gachaTokens -= SPIN_COST;
 
     localStorage.setItem(
-        "DummyGachaTokens",
+        "seleneGachaTokens",
         gachaTokens
     );
 
@@ -343,14 +343,14 @@ rewardCloseButton.addEventListener("click", () => {
 
 // Load saved rewards from dummy storage
 let rewardCollection = JSON.parse(
-    localStorage.getItem("DummyRewards") || "{}"
+    localStorage.getItem("seleneRewards") || "{}"
 );
 
 
 // Save reward collection
 function saveRewardCollection() {
     localStorage.setItem(
-        "DummyRewards",
+        "seleneRewards",
         JSON.stringify(rewardCollection)
     );
 }
