@@ -84,8 +84,6 @@ const rewards = [
 /* DUMMY TEST TOKENS */
 /* ============================= */
 
-localStorage.setItem("DummyGachaTokens", "999");
-
 // Load dummy gacha token balance
 let gachaTokens = Math.max(
     0,
