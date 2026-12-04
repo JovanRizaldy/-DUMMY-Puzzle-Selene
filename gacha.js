@@ -236,6 +236,9 @@ function spinRoulette() {
         isSpinning = false;
         spinButton.disabled = false;
 
+        // Save winning reward to collection
+        addRewardToCollection(winningReward);
+
         // Display reward popup
         const rewardPopup = document.getElementById("reward-popup");
         const rewardEmoji = document.getElementById("reward-emoji");
@@ -270,3 +273,100 @@ const rewardPopup = document.getElementById("reward-popup");
 rewardCloseButton.addEventListener("click", () => {
     rewardPopup.classList.add("hidden");
 });
+
+
+/* ============================= */
+/* REWARD COLLECTION SYSTEM */
+/* ============================= */
+
+// Load saved rewards from dummy storage
+let rewardCollection = JSON.parse(
+    localStorage.getItem("DummyRewards") || "{}"
+);
+
+
+// Save reward collection
+function saveRewardCollection() {
+    localStorage.setItem(
+        "DummyRewards",
+        JSON.stringify(rewardCollection)
+    );
+}
+
+
+
+function addRewardToCollection(reward) {
+
+    // Ignore rewards that are already owned
+    if (rewardCollection[reward.name]) {
+        return false;
+    }
+
+    // Add new reward to collection
+    rewardCollection[reward.name] = {
+        name: reward.name,
+        rarity: reward.rarity,
+        emoji: reward.emoji
+    };
+
+    saveRewardCollection();
+    renderRewardCollection();
+
+    return true;
+}
+
+
+// Display all collected rewards
+function renderRewardCollection() {
+
+    const collectionContainer =
+        document.getElementById("reward-collection");
+
+    collectionContainer.innerHTML = "";
+
+    const collectedRewards = Object.values(rewardCollection);
+
+    if (collectedRewards.length === 0) {
+
+        collectionContainer.innerHTML = `
+            <p class="empty-rewards">
+                Belum ada hadiah. Ayo mulai spin! 💗
+            </p>
+        `;
+
+        return;
+    }
+
+    collectedRewards.forEach(reward => {
+
+        const rewardItem = document.createElement("div");
+
+        rewardItem.classList.add("reward-item");
+        rewardItem.classList.add(
+            `collection-${reward.rarity.toLowerCase()}`
+        );
+
+        rewardItem.innerHTML = `
+            <div class="collection-reward-emoji">
+                ${reward.emoji}
+            </div>
+
+            <div class="collection-reward-info">
+                <strong>${reward.name}</strong>
+                <span>${reward.rarity}</span>
+            </div>
+
+            <div class="collection-reward-owned">
+                <span>Owned</span>
+            </div>
+        `;
+
+        collectionContainer.appendChild(rewardItem);
+
+    });
+
+}
+
+
+// Load collection when page opens
+renderRewardCollection();
