@@ -86,6 +86,22 @@ const rewards = [
 
 localStorage.setItem("DummyGachaTokens", "999");
 
+// Load dummy gacha token balance
+let gachaTokens = Math.max(
+    0,
+    Number(localStorage.getItem("DummyGachaTokens")) || 0
+);
+
+// Token balance display
+const tokenBalanceDisplay = document.getElementById("gacha-token-balance");
+
+// Update token balance on screen
+function updateTokenDisplay() {
+    tokenBalanceDisplay.textContent = gachaTokens;
+}
+
+// Display initial balance
+updateTokenDisplay();
 
 /* ============================= */
 /* GENERATE ROULETTE WHEEL */
@@ -179,6 +195,28 @@ const spinButton = document.getElementById("spin-button");
 let currentRotation = 0;
 let isSpinning = false;
 
+// Gacha cost
+const SPIN_COST = 1;
+
+// Deduct tokens when spinning
+function deductSpinCost() {
+
+    if (gachaTokens < SPIN_COST) {
+        return false;
+    }
+
+    gachaTokens -= SPIN_COST;
+
+    localStorage.setItem(
+        "DummyGachaTokens",
+        gachaTokens
+    );
+
+    updateTokenDisplay();
+
+    return true;
+}
+
 // Select a reward based on its probability
 function selectRandomReward() {
 
@@ -204,6 +242,12 @@ function selectRandomReward() {
 function spinRoulette() {
 
     if (isSpinning) return;
+
+    // Check and deduct spin cost
+    if (!deductSpinCost()) {
+        alert("Token kamu tidak cukup buat gacha 💔");
+        return;
+    }
 
     isSpinning = true;
     spinButton.disabled = true;
