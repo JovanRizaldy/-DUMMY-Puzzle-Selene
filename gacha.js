@@ -127,12 +127,15 @@ function generateRouletteWheel() {
             `#F7D9EE ${nextAngle - separatorSize}deg ${nextAngle}deg`
         );
 
-        // Generate section marker
+        // Generate rarity text marker
         const marker = document.createElement("div");
 
-        marker.classList.add("wheel-marker");
+        marker.classList.add(
+            "wheel-marker",
+            `wheel-marker-${reward.rarity.toLowerCase()}`
+        );
 
-        marker.textContent = reward.emoji;
+        marker.textContent = reward.rarity.toUpperCase();
 
         const middleAngle = currentAngle + sectionAngle / 2;
 
